@@ -2543,6 +2543,16 @@
                 <button type="button" class="btn btn-primary" id="btn-meta-save" disabled>Salva modifiche</button>
               </div>
             </div>
+
+            <div class="card" style="margin-top: 6px; border-color: rgba(185, 28, 28, 0.30);">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+                <div>
+                  <div style="font-size:13.5px; font-weight:700; color:var(--danger);">Elimina questo rilievo</div>
+                  <div style="font-size:12px; color:var(--ink-muted); margin-top:2px;">Lo rimuove dall'app (iPhone e PC). La cartella su Google Drive resta intatta.</div>
+                </div>
+                <button type="button" class="btn" id="btn-delete-survey" style="background:var(--danger); color:#FFFFFF; border-color:var(--danger); font-weight:700;">Elimina rilievo</button>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -3108,6 +3118,16 @@
     <div class="confirm-actions">
       <button type="button" class="btn" id="btn-confirm-cancel">Annulla</button>
       <button type="button" class="btn btn-primary" id="btn-confirm-ok">Conferma</button>
+    </div>
+  </div>
+
+  <!-- ── CONFIRMATION DIALOG (ELIMINA RILIEVO) ───────────── -->
+  <div class="confirm-dialog" id="dialog-delete-survey" role="dialog" aria-modal="true" aria-labelledby="delete-survey-title">
+    <div class="confirm-title" id="delete-survey-title" style="color:var(--danger);">Eliminare questo rilievo?</div>
+    <div class="confirm-body" id="delete-survey-body">Il rilievo verrà rimosso dall'app su tutti i dispositivi. La cartella su Google Drive non verrà eliminata.</div>
+    <div class="confirm-actions">
+      <button type="button" class="btn" id="btn-del-survey-cancel">Annulla</button>
+      <button type="button" class="btn" id="btn-del-survey-ok" style="background:var(--danger); color:#FFFFFF; border-color:var(--danger); font-weight:700;">Elimina</button>
     </div>
   </div>
 
@@ -4084,6 +4104,8 @@
         const _sDrive = document.getElementById('sheet-drive-cfg');
         if (_sDrive) _sDrive.classList.remove('open');
         dialogConfirm.classList.remove('open');
+        const _dDel = document.getElementById('dialog-delete-survey');
+        if (_dDel) _dDel.classList.remove('open');
         backdrop.classList.remove('open');
         if (hadOpening && state.selectedOpeningId) {
           state.selectedOpeningId = null;
@@ -6611,12 +6633,16 @@
         return {
           _version: 1,
           _updatedAt: new Date().toISOString(),
+          deletedIds: Array.isArray(state.deletedSurveyIds) ? state.deletedSurveyIds : [],
           surveys: state.surveys.map(stripSurveyForSync)
         };
       }
 
       function computeLightSnapshot() {
-        return JSON.stringify(state.surveys.map(stripSurveyForSync));
+        return JSON.stringify({
+          d: Array.isArray(state.deletedSurveyIds) ? state.deletedSurveyIds : [],
+          s: state.surveys.map(stripSurveyForSync)
+        });
       }
 
       function updateDriveStatusBadge(label) {
@@ -6640,6 +6666,7 @@
           localStorage.setItem(LS_DB_KEY, JSON.stringify({
             _version: 1,
             _updatedAt: new Date().toISOString(),
+            deletedIds: Array.isArray(state.deletedSurveyIds) ? state.deletedSurveyIds : [],
             surveys: state.surveys
           }));
         } catch (_) {
@@ -6655,14 +6682,56 @@
           const raw = localStorage.getItem(LS_DB_KEY);
           if (!raw) return;
           const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.surveys) && parsed.surveys.length > 0) {
+          if (parsed && Array.isArray(parsed.deletedIds)) {
+            state.deletedSurveyIds = parsed.deletedIds;
+          }
+          if (parsed && Array.isArray(parsed.surveys)) {
             state.surveys = parsed.surveys;
-            if (!state.surveys.some((s) => s.id === state.activeSurveyId)) {
+            if (state.surveys.length > 0 && !state.surveys.some((s) => s.id === state.activeSurveyId)) {
               state.activeSurveyId = state.surveys[0].id;
+            } else if (state.surveys.length === 0) {
+              state.activeSurveyId = null;
             }
           }
         } catch (_) {}
       }
+
+      // Eliminazione rilievo dalla scheda Immobile (lascia intatta la cartella su Drive)
+      const dialogDeleteSurvey = document.getElementById('dialog-delete-survey');
+      const deleteSurveyBody = document.getElementById('delete-survey-body');
+      const btnDeleteSurvey = document.getElementById('btn-delete-survey');
+
+      if (btnDeleteSurvey) {
+        btnDeleteSurvey.addEventListener('click', () => {
+          const s = currentSurvey();
+          if (!s) return;
+          closeAllOverlays();
+          deleteSurveyBody.textContent = `Il rilievo "${s.title || s.id}" verrà rimosso dall'app su tutti i dispositivi (iPhone e PC). La cartella su Google Drive resterà intatta.`;
+          dialogDeleteSurvey.classList.add('open');
+          backdrop.classList.add('open');
+        });
+      }
+
+      document.getElementById('btn-del-survey-cancel').addEventListener('click', closeAllOverlays);
+
+      document.getElementById('btn-del-survey-ok').addEventListener('click', () => {
+        const s = currentSurvey();
+        if (!s) { closeAllOverlays(); return; }
+        const delId = s.id;
+        if (!Array.isArray(state.deletedSurveyIds)) state.deletedSurveyIds = [];
+        if (!state.deletedSurveyIds.includes(delId)) state.deletedSurveyIds.push(delId);
+        state.surveys = state.surveys.filter((x) => x.id !== delId);
+        state.activeSurveyId = state.surveys.length ? state.surveys[0].id : null;
+        persistLocalDb();
+        lastSnapshotHash = computeLightSnapshot();
+        closeAllOverlays();
+        goToScreen('home');
+        showToast('Rilievo eliminato dall\'app');
+        if (getDriveCfg()) {
+          try { localStorage.setItem(LS_DRIVE_DIRTY, '1'); } catch (_) {}
+          pushDbToDrive(null, true);
+        }
+      });
 
       async function drivePost(payload, cfgOverride) {
         const cfg = cfgOverride || getDriveCfg();
@@ -6692,7 +6761,7 @@
         updateDriveStatusBadge('Sync...');
         try {
           const db = buildSyncPayload();
-          const sObj = activeSurveyObj || currentSurvey();
+          const sObj = activeSurveyObj === undefined ? currentSurvey() : activeSurveyObj;
           const single = sObj ? { folderName: surveyFolderName(sObj), data: stripSurveyForSync(sObj) } : null;
           await drivePost({ action: 'saveDb', db, survey: single }, cfg);
           try { localStorage.removeItem(LS_DRIVE_DIRTY); } catch (_) {}
@@ -6724,13 +6793,20 @@
           const remoteDb = res && res.db;
           const isDirty = localStorage.getItem(LS_DRIVE_DIRTY) === '1';
 
-          if (remoteDb && Array.isArray(remoteDb.surveys) && remoteDb.surveys.length > 0) {
-            // Merge intelligente per ID usando updatedAt (preserva foto locali dataUrl)
-            const localMap = new Map(state.surveys.map((s) => [s.id, s]));
+          const deletedSet = new Set([
+            ...(Array.isArray(state.deletedSurveyIds) ? state.deletedSurveyIds : []),
+            ...(remoteDb && Array.isArray(remoteDb.deletedIds) ? remoteDb.deletedIds : [])
+          ]);
+          state.deletedSurveyIds = Array.from(deletedSet);
+
+          if (remoteDb && Array.isArray(remoteDb.surveys)) {
+            // Merge intelligente per ID usando updatedAt (rispetta deletedIds e preserva foto locali dataUrl)
+            const localMap = new Map(state.surveys.filter((s) => !deletedSet.has(s.id)).map((s) => [s.id, s]));
             const merged = [];
             const seen = new Set();
 
             remoteDb.surveys.forEach((rs) => {
+              if (deletedSet.has(rs.id)) return;
               seen.add(rs.id);
               const ls = localMap.get(rs.id);
               if (!ls) {
@@ -6751,23 +6827,24 @@
               }
             });
 
-            // Mantieni eventuali nuovi rilievi creati offline su questo dispositivo
+            // Mantieni eventuali nuovi rilievi creati offline su questo dispositivo (se non eliminati)
             state.surveys.forEach((ls) => {
-              if (!seen.has(ls.id)) merged.unshift(ls);
+              if (!deletedSet.has(ls.id) && !seen.has(ls.id)) merged.unshift(ls);
             });
 
             state.surveys = merged;
             if (!state.surveys.some((s) => s.id === state.activeSurveyId)) {
-              state.activeSurveyId = state.surveys[0].id;
+              state.activeSurveyId = state.surveys.length ? state.surveys[0].id : null;
+              if (state.screen === 'editor') goToScreen('home');
             }
             persistLocalDb();
             lastSnapshotHash = computeLightSnapshot();
             if (state.screen === 'home') renderHome();
-            else if (state.screen === 'editor') renderEditor();
+            else if (state.screen === 'editor' && state.activeSurveyId) renderEditor();
           }
 
-          // Se ci sono modifiche locali o archivio remoto vuoto, spingi su Drive
-          if (isDirty || !remoteDb || !Array.isArray(remoteDb.surveys) || remoteDb.surveys.length === 0) {
+          // Se ci sono modifiche locali (incluse eliminazioni) o archivio remoto assente, spingi su Drive
+          if (isDirty || !remoteDb || !Array.isArray(remoteDb.surveys)) {
             const db = buildSyncPayload();
             await drivePost({ action: 'saveDb', db }, cfg);
             try { localStorage.removeItem(LS_DRIVE_DIRTY); } catch (_) {}
