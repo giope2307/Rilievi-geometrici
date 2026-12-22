@@ -4,118 +4,116 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Rilievo" />
   <meta name="theme-color" content="#0F172A" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="icon-192.png" />
-  <title>Rilievo Geometrico</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <title>Rilievo Geometrico - Studio Costantini</title>
   <style>
-    /* ── Theme Tokens ─────────────────────────────────────── */
+    /* ── Theme Tokens (Palette Studio Costantini / Diario di cantiere) ── */
     :root,
     [data-theme="light"] {
-      --bg-app: #F4F6F9;
+      --bg-app: #F1F5F9;
       --bg-surface: #FFFFFF;
       --bg-elevated: #FFFFFF;
-      --bg-subtle: #F7F9FC;
-      --bg-hover: #EDF1F6;
-      --bg-active: #E5EEF8;
-      --bg-backdrop: rgba(15, 23, 36, 0.32);
+      --bg-subtle: #F8FAFC;
+      --bg-hover: #E2E8F0;
+      --bg-active: #FEF3C7;
+      --bg-backdrop: rgba(15, 23, 42, 0.42);
 
-      --ink-primary: #151E2B;
-      --ink-secondary: #536175;
-      --ink-muted: #8795A8;
+      --ink-primary: #0F172A;
+      --ink-secondary: #475569;
+      --ink-muted: #64748B;
 
-      --accent: #1B3A5C;
-      --accent-hover: #132B45;
+      --accent: #D97706;
+      --accent-hover: #B45309;
       --accent-ink: #FFFFFF;
-      --accent-soft: #2C5A8A;
-      --accent-tint: rgba(27, 58, 92, 0.10);
+      --accent-soft: #F59E0B;
+      --accent-tint: rgba(217, 119, 6, 0.14);
 
-      --danger: #B83227;
-      --danger-bg: rgba(184, 50, 39, 0.09);
+      --danger: #B91C1C;
+      --danger-bg: rgba(185, 28, 28, 0.10);
 
-      --border: #DCE3EC;
-      --border-light: #EAEFF5;
+      --border: #CBD5E1;
+      --border-light: #E2E8F0;
 
-      --grid-minor: #EFF3F8;
-      --grid-major: #DFE6F0;
+      --grid-minor: #E8EEF5;
+      --grid-major: #CBD5E1;
 
-      --svg-room-fill: rgba(27, 58, 92, 0.045);
-      --svg-room-hover: rgba(44, 90, 138, 0.10);
-      --svg-room-selected: rgba(27, 58, 92, 0.15);
-      --svg-wall: #1B3A5C;
-      --svg-wall-selected: #2563EB;
-      --svg-node: #1B3A5C;
-      --svg-guide: #2563EB;
-      --svg-guide-align: #0F9D58;
-      --svg-dim: #465569;
-      --svg-dim-bg: rgba(244, 246, 249, 0.88);
-      --svg-diag: #2C5A8A;
+      --svg-room-fill: rgba(15, 23, 42, 0.045);
+      --svg-room-hover: rgba(217, 119, 6, 0.11);
+      --svg-room-selected: rgba(217, 119, 6, 0.18);
+      --svg-wall: #0F172A;
+      --svg-wall-selected: #D97706;
+      --svg-node: #0F172A;
+      --svg-guide: #D97706;
+      --svg-guide-align: #059669;
+      --svg-dim: #475569;
+      --svg-dim-bg: rgba(241, 245, 249, 0.90);
+      --svg-diag: #B45309;
 
-      --shadow-sm: 0 1px 3px rgba(15, 23, 36, 0.06);
-      --shadow-md: 0 6px 20px rgba(15, 23, 36, 0.12);
-      --shadow-sheet: 0 -6px 24px rgba(15, 23, 36, 0.12);
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.14);
+      --shadow-sheet: 0 -6px 24px rgba(15, 23, 42, 0.16);
     }
 
     [data-theme="dark"] {
-      --bg-app: #0E131B;
-      --bg-surface: #151C27;
-      --bg-elevated: #1B2432;
-      --bg-subtle: #111722;
-      --bg-hover: #212C3D;
-      --bg-active: rgba(91, 155, 213, 0.18);
-      --bg-backdrop: rgba(0, 0, 0, 0.56);
+      --bg-app: #0F172A;
+      --bg-surface: #1E293B;
+      --bg-elevated: #263348;
+      --bg-subtle: #162033;
+      --bg-hover: #334155;
+      --bg-active: rgba(245, 158, 11, 0.18);
+      --bg-backdrop: rgba(0, 0, 0, 0.58);
 
-      --ink-primary: #EAF0F7;
-      --ink-secondary: #9AA8BC;
-      --ink-muted: #66758A;
+      --ink-primary: #F8FAFC;
+      --ink-secondary: #CBD5E1;
+      --ink-muted: #94A3B8;
 
-      --accent: #5B9BD5;
-      --accent-hover: #73AEE3;
-      --accent-ink: #0B121B;
-      --accent-soft: #7BB4E6;
-      --accent-tint: rgba(91, 155, 213, 0.18);
+      --accent: #F59E0B;
+      --accent-hover: #D97706;
+      --accent-ink: #0F172A;
+      --accent-soft: #FBBF24;
+      --accent-tint: rgba(245, 158, 11, 0.20);
 
-      --danger: #E05A4F;
-      --danger-bg: rgba(224, 90, 79, 0.15);
+      --danger: #EF4444;
+      --danger-bg: rgba(239, 68, 68, 0.16);
 
-      --border: #263244;
-      --border-light: #1E2837;
+      --border: #334155;
+      --border-light: #263348;
 
-      --grid-minor: #151E2B;
-      --grid-major: #1F2B3D;
+      --grid-minor: #172235;
+      --grid-major: #263348;
 
-      --svg-room-fill: rgba(91, 155, 213, 0.07);
-      --svg-room-hover: rgba(91, 155, 213, 0.14);
-      --svg-room-selected: rgba(91, 155, 213, 0.23);
-      --svg-wall: #C8D9EC;
-      --svg-wall-selected: #60A5FA;
-      --svg-node: #EAF0F7;
-      --svg-guide: #60A5FA;
+      --svg-room-fill: rgba(245, 158, 11, 0.07);
+      --svg-room-hover: rgba(245, 158, 11, 0.14);
+      --svg-room-selected: rgba(245, 158, 11, 0.24);
+      --svg-wall: #E2E8F0;
+      --svg-wall-selected: #F59E0B;
+      --svg-node: #F8FAFC;
+      --svg-guide: #F59E0B;
       --svg-guide-align: #34D399;
-      --svg-dim: #9AA8BC;
-      --svg-dim-bg: rgba(14, 19, 27, 0.86);
-      --svg-diag: #6DA8DE;
+      --svg-dim: #CBD5E1;
+      --svg-dim-bg: rgba(15, 23, 42, 0.88);
+      --svg-diag: #FBBF24;
 
-      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.32);
-      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.48);
-      --shadow-sheet: 0 -8px 28px rgba(0, 0, 0, 0.52);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.50);
+      --shadow-sheet: 0 -8px 28px rgba(0, 0, 0, 0.55);
     }
 
     :root {
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-      --radius-sm: 6px;
+      --radius-sm: 8px;
       --radius-md: 10px;
-      --radius-lg: 14px;
+      --radius-lg: 12px;
       --radius-pill: 999px;
 
-      --header-h: 52px;
+      --header-h: 56px;
       --tabbar-h: 58px;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -159,13 +157,14 @@
       display: flex;
     }
 
-    /* ── Top Bar ──────────────────────────────────────────── */
+    /* ── Top Bar (Stile Studio Costantini: Slate + bordo Ambra) ── */
     .topbar {
       padding-top: var(--safe-top);
       height: calc(var(--header-h) + var(--safe-top));
       min-height: calc(var(--header-h) + var(--safe-top));
-      background: var(--bg-surface);
-      border-bottom: 1px solid var(--border);
+      background: #0F172A;
+      color: #FFFFFF;
+      border-bottom: 3px solid #F59E0B;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -184,11 +183,11 @@
     }
 
     .brand-mark {
-      width: 30px;
-      height: 30px;
-      border-radius: 7px;
-      background: var(--accent);
-      color: var(--accent-ink);
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: #D97706;
+      color: #0F172A;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -202,18 +201,19 @@
     }
 
     .project-title {
-      font-size: 14.5px;
-      font-weight: 600;
+      font-size: 15.5px;
+      font-weight: 800;
       letter-spacing: -0.01em;
-      color: var(--ink-primary);
+      color: #FFFFFF;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .project-sub {
-      font-size: 11.5px;
-      color: var(--ink-muted);
+      font-size: 11px;
+      font-weight: 700;
+      color: #F59E0B;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -222,21 +222,22 @@
     .icon-btn {
       width: 40px;
       height: 40px;
-      border-radius: var(--radius-md);
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--ink-primary);
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #1E293B;
+      color: #FFFFFF;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: background 0.15s ease;
+      transition: background 0.15s ease, border-color 0.15s ease;
       flex-shrink: 0;
     }
 
     .icon-btn:hover,
     .icon-btn.active {
-      background: var(--bg-hover);
+      background: #334155;
+      border-color: #F59E0B;
     }
 
     /* ── Scrollable Pages ─────────────────────────────────── */
@@ -320,7 +321,8 @@
 
     .survey-card {
       background: var(--bg-surface);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
+      border-left: 5px solid #0F172A;
       border-radius: var(--radius-lg);
       padding: 14px 15px;
       display: flex;
@@ -329,6 +331,10 @@
       gap: 12px;
       cursor: pointer;
       transition: border-color 0.15s, background 0.15s, transform 0.1s;
+    }
+
+    [data-theme="dark"] .survey-card {
+      border-left-color: #F59E0B;
     }
 
     .survey-card:hover {
@@ -2690,6 +2696,16 @@
           Impostazioni Drive
         </span>
       </button>
+      <button type="button" class="menu-action-btn" id="menu-install-app">
+        <span class="menu-action-left">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="2" width="16" height="20" rx="2" ry="2" />
+            <line x1="12" y1="18" x2="12.01" y2="18" />
+          </svg>
+          Installa app
+        </span>
+        <span class="menu-action-val">PC / iPhone</span>
+      </button>
     </div>
   </div>
 
@@ -4887,8 +4903,88 @@
         }, 40);
       }
 
+      const planPointers = new Map();
+      const planPinch = {
+        active: false,
+        justEndedUntil: 0,
+        startDist: 0,
+        startMidClient: null,
+        startMidSvg: null,
+        startScale: 1,
+        origVb: null
+      };
+      let planLastCreatedNodeId = null;
+      let planLastCreatedNodeAt = 0;
+
+      function cancelTransientPlanDrawForPinch() {
+        if (state.draw.isDragging) {
+          state.draw.isDragging = false;
+          state.draw.pointerCm = null;
+          state.draw.snappedEndCm = null;
+          state.draw.snapNodeId = null;
+          state.draw.snapWallSplit = null;
+          state.draw.guides = [];
+          // Se il primo dito aveva appena creato un nodo orfano (< 350ms fa), rimuovilo
+          if (planLastCreatedNodeId && (Date.now() - planLastCreatedNodeAt) < 350) {
+            const s = currentSurvey();
+            const used = s.walls.some((w) => w.a === planLastCreatedNodeId || w.b === planLastCreatedNodeId);
+            if (!used) {
+              s.nodes = s.nodes.filter((n) => n.id !== planLastCreatedNodeId);
+              if (state.draw.startNodeId === planLastCreatedNodeId) {
+                state.draw.startNodeId = null;
+              }
+            }
+          }
+          planLastCreatedNodeId = null;
+          updateDrawChrome();
+          renderCanvas();
+        }
+        state.pan.active = false;
+        state.pan.origVb = null;
+      }
+
+      function startPlanPinch() {
+        const pts = Array.from(planPointers.values());
+        if (pts.length < 2) return;
+        const p1 = pts[0], p2 = pts[1];
+        const rect = svgEl.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        cancelTransientPlanDrawForPinch();
+        planPinch.active = true;
+        planPinch.origVb = { ...state.vb };
+        planPinch.startDist = Math.max(10, Math.hypot(p2.x - p1.x, p2.y - p1.y));
+        planPinch.startMidClient = { x: (p1.x + p2.x) / 2, y: (p1.y + p2.y) / 2 };
+        planPinch.startMidSvg = clientToCm(planPinch.startMidClient.x, planPinch.startMidClient.y);
+        planPinch.startScale = Math.max(state.vb.w / rect.width, state.vb.h / rect.height);
+      }
+
+      svgEl.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
+      svgEl.addEventListener('gesturechange', (e) => e.preventDefault(), { passive: false });
+
+      svgEl.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const factor = e.deltaY > 0 ? 1.12 : 0.89;
+        const newW = Math.max(120, Math.min(8000, state.vb.w * factor));
+        const actualFactor = newW / state.vb.w;
+        const newH = state.vb.h * actualFactor;
+        const pt = clientToCm(e.clientX, e.clientY);
+        state.vb.x = pt.x - (pt.x - state.vb.x) * actualFactor;
+        state.vb.y = pt.y - (pt.y - state.vb.y) * actualFactor;
+        state.vb.w = newW;
+        state.vb.h = newH;
+        applyViewBox();
+      }, { passive: false });
+
       svgEl.addEventListener('pointerdown', (e) => {
         if (e.button !== 0 && e.pointerType === 'mouse') return;
+        planPointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        if (planPointers.size >= 2) {
+          startPlanPinch();
+          return;
+        }
+        if (planPinch.active || Date.now() < planPinch.justEndedUntil) return;
+
         const pt = clientToCm(e.clientX, e.clientY);
 
         if (isLineTool()) {
@@ -4898,15 +4994,23 @@
             measureBar.classList.remove('show');
           }
           if (!state.draw.startNodeId) {
+            const prevCount = currentSurvey().nodes.length;
             const startNode = findOrCreateStartNode(pt);
+            if (currentSurvey().nodes.length > prevCount) {
+              planLastCreatedNodeId = startNode.id;
+              planLastCreatedNodeAt = Date.now();
+            } else {
+              planLastCreatedNodeId = null;
+            }
             state.draw.startNodeId = startNode.id;
             state.draw.isDragging = true;
-            svgEl.setPointerCapture(e.pointerId);
+            try { svgEl.setPointerCapture(e.pointerId); } catch (_) {}
             updateDrawChrome();
             renderCanvas();
           } else {
+            planLastCreatedNodeId = null;
             state.draw.isDragging = true;
-            svgEl.setPointerCapture(e.pointerId);
+            try { svgEl.setPointerCapture(e.pointerId); } catch (_) {}
             updateLivePreview(pt);
           }
           return;
@@ -4994,6 +5098,32 @@
       });
 
       svgEl.addEventListener('pointermove', (e) => {
+        if (planPointers.has(e.pointerId)) {
+          planPointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        }
+        if (planPinch.active && planPointers.size >= 2) {
+          const pts = Array.from(planPointers.values());
+          const p1 = pts[0], p2 = pts[1];
+          const curDist = Math.max(10, Math.hypot(p2.x - p1.x, p2.y - p1.y));
+          const curMid = { x: (p1.x + p2.x) / 2, y: (p1.y + p2.y) / 2 };
+          const rawFactor = planPinch.startDist / curDist;
+          const newW = Math.max(120, Math.min(8000, planPinch.origVb.w * rawFactor));
+          const actualFactor = newW / planPinch.origVb.w;
+          const newH = planPinch.origVb.h * actualFactor;
+          const curScale = planPinch.startScale * actualFactor;
+          const dxPx = curMid.x - planPinch.startMidClient.x;
+          const dyPx = curMid.y - planPinch.startMidClient.y;
+          const zoomedX = planPinch.startMidSvg.x - (planPinch.startMidSvg.x - planPinch.origVb.x) * actualFactor;
+          const zoomedY = planPinch.startMidSvg.y - (planPinch.startMidSvg.y - planPinch.origVb.y) * actualFactor;
+          state.vb.x = zoomedX - dxPx * curScale;
+          state.vb.y = zoomedY - dyPx * curScale;
+          state.vb.w = newW;
+          state.vb.h = newH;
+          applyViewBox();
+          return;
+        }
+        if (planPinch.active) return;
+
         if (isLineTool() && state.draw.isDragging && state.draw.startNodeId) {
           const pt = clientToCm(e.clientX, e.clientY);
           updateLivePreview(pt);
@@ -5013,7 +5143,15 @@
         }
       });
 
-      svgEl.addEventListener('pointerup', (e) => {
+      function onPlanPointerEnd(e) {
+        planPointers.delete(e.pointerId);
+        if (planPinch.active) {
+          if (planPointers.size < 2) {
+            planPinch.active = false;
+            planPinch.justEndedUntil = Date.now() + 180;
+          }
+          return;
+        }
         if (isLineTool() && state.draw.isDragging) {
           state.draw.isDragging = false;
           try { svgEl.releasePointerCapture(e.pointerId); } catch (_) {}
@@ -5031,7 +5169,10 @@
           state.pan.active = false;
           state.pan.origVb = null;
         }
-      });
+      }
+
+      svgEl.addEventListener('pointerup', onPlanPointerEnd);
+      svgEl.addEventListener('pointercancel', onPlanPointerEnd);
 
       // Confirm Wall Length (OK / Enter)
       measureBar.addEventListener('submit', (e) => {
@@ -5732,6 +5873,9 @@
       document.getElementById('menu-fit-view').addEventListener('click', () => {
         closeAllOverlays();
         fitViewToSurvey();
+        if (typeof fitPhotoMapViewBox === 'function') {
+          fitPhotoMapViewBox(currentSurvey(), true);
+        }
       });
 
       northSlider.addEventListener('input', (e) => updateNorthSheetUI(Number(e.target.value)));
@@ -5839,9 +5983,23 @@
         return { x: res.x, y: res.y };
       }
 
-      function fitPhotoMapViewBox(s) {
+      let photoVb = null;
+      let photoVbSurveyId = null;
+
+      function applyPhotoViewBox() {
+        if (!photoVb) return;
+        photoSvgEl.setAttribute('viewBox', `${photoVb.x.toFixed(1)} ${photoVb.y.toFixed(1)} ${photoVb.w.toFixed(1)} ${photoVb.h.toFixed(1)}`);
+      }
+
+      function fitPhotoMapViewBox(s, force = false) {
+        if (!force && photoVb && photoVbSurveyId === s.id) {
+          applyPhotoViewBox();
+          return;
+        }
+        photoVbSurveyId = s.id;
         if (!s.nodes.length) {
-          photoSvgEl.setAttribute('viewBox', '-100 -100 900 700');
+          photoVb = { x: -100, y: -100, w: 900, h: 700 };
+          applyPhotoViewBox();
           return;
         }
         let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
@@ -5854,7 +6012,8 @@
         const pad = 120;
         const w = Math.max(460, maxX - minX + pad * 2);
         const h = Math.max(360, maxY - minY + pad * 2);
-        photoSvgEl.setAttribute('viewBox', `${(minX - pad).toFixed(1)} ${(minY - pad).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`);
+        photoVb = { x: minX - pad, y: minY - pad, w, h };
+        applyPhotoViewBox();
       }
 
       function buildConePath(x, y, angleDeg, radius = 92, halfFovDeg = 28) {
@@ -6143,33 +6302,154 @@
         updatePhotoChrome();
       });
 
-      // Touch & Drag on Photo Map to set Position + Shot Direction
-      photoSvgEl.addEventListener('pointerdown', (e) => {
-        if (!state.photoPlace.active) return;
-        if (e.button !== 0 && e.pointerType === 'mouse') return;
-        const pt = photoClientToCm(e.clientX, e.clientY);
-        state.photoPlace.dragging = true;
-        state.photoPlace.x = Math.round(pt.x);
-        state.photoPlace.y = Math.round(pt.y);
-        state.photoPlace.angleDeg = 0;
-        photoSvgEl.setPointerCapture(e.pointerId);
-        updatePhotoChrome();
-        renderPhotoPreviewCone();
-      });
+      // Touch & Drag on Photo Map: 2-finger Pinch-Zoom + Pan (always), 1-finger Pan (browse) or Cone Aim (+ Ripresa)
+      const photoPointers = new Map();
+      const photoPinch = {
+        active: false,
+        justEndedUntil: 0,
+        startDist: 0,
+        startMidClient: null,
+        startMidSvg: null,
+        startScale: 1,
+        origVb: null
+      };
+      const photoPan = { active: false, startClientX: 0, startClientY: 0, origVb: null };
 
-      photoSvgEl.addEventListener('pointermove', (e) => {
-        if (!state.photoPlace.active || !state.photoPlace.dragging) return;
+      function startPhotoPinch() {
+        const pts = Array.from(photoPointers.values());
+        if (pts.length < 2 || !photoVb) return;
+        const p1 = pts[0], p2 = pts[1];
+        const rect = photoSvgEl.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        // Cancella eventuale posizionamento cono appena iniziato col primo dito
+        if (state.photoPlace.dragging) {
+          state.photoPlace.dragging = false;
+          photoLayerPreview.innerHTML = '';
+          updatePhotoChrome();
+        }
+        photoPan.active = false;
+        photoPan.origVb = null;
+        photoPinch.active = true;
+        photoPinch.origVb = { ...photoVb };
+        photoPinch.startDist = Math.max(10, Math.hypot(p2.x - p1.x, p2.y - p1.y));
+        photoPinch.startMidClient = { x: (p1.x + p2.x) / 2, y: (p1.y + p2.y) / 2 };
+        photoPinch.startMidSvg = photoClientToCm(photoPinch.startMidClient.x, photoPinch.startMidClient.y);
+        photoPinch.startScale = Math.max(photoVb.w / rect.width, photoVb.h / rect.height);
+      }
+
+      photoSvgEl.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
+      photoSvgEl.addEventListener('gesturechange', (e) => e.preventDefault(), { passive: false });
+
+      photoSvgEl.addEventListener('wheel', (e) => {
+        if (!photoVb) return;
+        e.preventDefault();
+        const factor = e.deltaY > 0 ? 1.12 : 0.89;
+        const newW = Math.max(120, Math.min(8000, photoVb.w * factor));
+        const actualFactor = newW / photoVb.w;
+        const newH = photoVb.h * actualFactor;
         const pt = photoClientToCm(e.clientX, e.clientY);
-        const dx = pt.x - state.photoPlace.x;
-        const dy = pt.y - state.photoPlace.y;
-        if (Math.hypot(dx, dy) > 8) {
-          const deg = ((Math.round((Math.atan2(dy, dx) * 180) / Math.PI) % 360) + 360) % 360;
-          state.photoPlace.angleDeg = deg;
+        photoVb.x = pt.x - (pt.x - photoVb.x) * actualFactor;
+        photoVb.y = pt.y - (pt.y - photoVb.y) * actualFactor;
+        photoVb.w = newW;
+        photoVb.h = newH;
+        applyPhotoViewBox();
+      }, { passive: false });
+
+      photoSvgEl.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        photoPointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        if (photoPointers.size >= 2) {
+          startPhotoPinch();
+          return;
+        }
+        if (photoPinch.active || Date.now() < photoPinch.justEndedUntil) return;
+
+        if (state.photoPlace.active) {
+          const pt = photoClientToCm(e.clientX, e.clientY);
+          state.photoPlace.dragging = true;
+          state.photoPlace.x = Math.round(pt.x);
+          state.photoPlace.y = Math.round(pt.y);
+          state.photoPlace.angleDeg = 0;
+          try { photoSvgEl.setPointerCapture(e.pointerId); } catch (_) {}
+          updatePhotoChrome();
           renderPhotoPreviewCone();
+          return;
+        }
+
+        // 1-finger pan when browsing photo floorplan
+        if (photoVb) {
+          photoPan.active = true;
+          photoPan.startClientX = e.clientX;
+          photoPan.startClientY = e.clientY;
+          photoPan.origVb = { ...photoVb };
         }
       });
 
-      photoSvgEl.addEventListener('pointerup', (e) => {
+      photoSvgEl.addEventListener('pointermove', (e) => {
+        if (photoPointers.has(e.pointerId)) {
+          photoPointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        }
+        if (photoPinch.active && photoPointers.size >= 2 && photoVb) {
+          const pts = Array.from(photoPointers.values());
+          const p1 = pts[0], p2 = pts[1];
+          const curDist = Math.max(10, Math.hypot(p2.x - p1.x, p2.y - p1.y));
+          const curMid = { x: (p1.x + p2.x) / 2, y: (p1.y + p2.y) / 2 };
+          const rawFactor = photoPinch.startDist / curDist;
+          const newW = Math.max(120, Math.min(8000, photoPinch.origVb.w * rawFactor));
+          const actualFactor = newW / photoPinch.origVb.w;
+          const newH = photoPinch.origVb.h * actualFactor;
+          const curScale = photoPinch.startScale * actualFactor;
+          const dxPx = curMid.x - photoPinch.startMidClient.x;
+          const dyPx = curMid.y - photoPinch.startMidClient.y;
+          const zoomedX = photoPinch.startMidSvg.x - (photoPinch.startMidSvg.x - photoPinch.origVb.x) * actualFactor;
+          const zoomedY = photoPinch.startMidSvg.y - (photoPinch.startMidSvg.y - photoPinch.origVb.y) * actualFactor;
+          photoVb.x = zoomedX - dxPx * curScale;
+          photoVb.y = zoomedY - dyPx * curScale;
+          photoVb.w = newW;
+          photoVb.h = newH;
+          applyPhotoViewBox();
+          return;
+        }
+        if (photoPinch.active) return;
+
+        if (state.photoPlace.active && state.photoPlace.dragging) {
+          const pt = photoClientToCm(e.clientX, e.clientY);
+          const dx = pt.x - state.photoPlace.x;
+          const dy = pt.y - state.photoPlace.y;
+          if (Math.hypot(dx, dy) > 8) {
+            const deg = ((Math.round((Math.atan2(dy, dx) * 180) / Math.PI) % 360) + 360) % 360;
+            state.photoPlace.angleDeg = deg;
+            renderPhotoPreviewCone();
+          }
+          return;
+        }
+
+        if (photoPan.active && photoPan.origVb && photoVb) {
+          const rect = photoSvgEl.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          const dxPx = e.clientX - photoPan.startClientX;
+          const dyPx = e.clientY - photoPan.startClientY;
+          const scale = Math.max(photoPan.origVb.w / rect.width, photoPan.origVb.h / rect.height);
+          photoVb.x = photoPan.origVb.x - dxPx * scale;
+          photoVb.y = photoPan.origVb.y - dyPx * scale;
+          applyPhotoViewBox();
+        }
+      });
+
+      function onPhotoPointerEnd(e) {
+        photoPointers.delete(e.pointerId);
+        if (photoPinch.active) {
+          if (photoPointers.size < 2) {
+            photoPinch.active = false;
+            photoPinch.justEndedUntil = Date.now() + 180;
+          }
+          return;
+        }
+        if (photoPan.active) {
+          photoPan.active = false;
+          photoPan.origVb = null;
+        }
         if (!state.photoPlace.active || !state.photoPlace.dragging) return;
         try { photoSvgEl.releasePointerCapture(e.pointerId); } catch (_) {}
         const s = currentSurvey();
@@ -6189,7 +6469,10 @@
         state.photoPlace.dragging = false;
         photoLayerPreview.innerHTML = '';
         openPhotoSheet(ph.id);
-      });
+      }
+
+      photoSvgEl.addEventListener('pointerup', onPhotoPointerEnd);
+      photoSvgEl.addEventListener('pointercancel', onPhotoPointerEnd);
 
       // Camera & Gallery Capture with lightweight JPEG resize
       function handlePhotoFileSelected(file) {
@@ -6990,6 +7273,44 @@
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
         window.addEventListener('load', () => {
           navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+
+      // Installazione PWA su PC (Chrome/Edge) e iPhone (Safari)
+      let deferredInstallPrompt = null;
+      const btnInstallApp = document.getElementById('menu-install-app');
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      if (isStandalone && btnInstallApp) {
+        btnInstallApp.style.display = 'none';
+      }
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        if (btnInstallApp) btnInstallApp.style.display = '';
+      });
+
+      window.addEventListener('appinstalled', () => {
+        deferredInstallPrompt = null;
+        if (btnInstallApp) btnInstallApp.style.display = 'none';
+        showToast('App installata sul dispositivo');
+      });
+
+      if (btnInstallApp) {
+        btnInstallApp.addEventListener('click', async () => {
+          closeAllOverlays();
+          if (deferredInstallPrompt) {
+            deferredInstallPrompt.prompt();
+            try { await deferredInstallPrompt.userChoice; } catch (_) {}
+            deferredInstallPrompt = null;
+            return;
+          }
+          const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+          if (isIos) {
+            showToast('Su iPhone: tocca Condividi (↑) in Safari → "Aggiungi alla schermata Home"');
+          } else {
+            showToast('Su PC (Chrome/Edge): clicca l\'icona Installa nella barra indirizzi in alto a destra');
+          }
         });
       }
 

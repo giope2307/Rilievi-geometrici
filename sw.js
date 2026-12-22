@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sc-rilievo-v1';
+const CACHE_NAME = 'sc-rilievo-v3';
 const ASSETS = [
   './',
   './index.html',
